@@ -1,0 +1,27 @@
+en:
+  js:
+    admin:
+      logs:
+        staff_actions:
+          actions:
+            collapse_reply: "collapse reply"
+            uncollapse_reply: "uncollapse reply"
+    collapse_reply:
+      collapse: "Collapse reply…"
+      uncollapse: "Uncollapse reply"
+      bar: "This reply was collapsed as %{reason}."
+      show: "Show"
+      hide: "Hide"
+      log_in_to_view: "Log in to view it."
+      reasons:
+        spam: "spam"
+        abuse: "abuse"
+        off_topic: "off-topic"
+        outdated: "outdated"
+        duplicate: "a duplicate"
+        resolved: "resolved"
+      modal:
+        title: "Collapse reply"
+        description: "The reply stays in the topic as a bar that logged-in users can expand. Logged-out visitors cannot view it."
+        reason: "Reason"
+        confirm: "Collapse"

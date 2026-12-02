@@ -1,0 +1,12 @@
+en:
+  site_settings:
+    collapse_reply_enabled: "Allow staff to collapse replies behind a reason bar. Anonymous visitors cannot read collapsed replies."
+  discourse_collapse_reply:
+    placeholder: "This reply was collapsed as %{reason}. Log in to view it."
+    reasons:
+      spam: "spam"
+      abuse: "abuse"
+      off_topic: "off-topic"
+      outdated: "outdated"
+      duplicate: "a duplicate"
+      resolved: "resolved"

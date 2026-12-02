@@ -1,0 +1,24 @@
+.collapsed-reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25em 0.5em;
+  padding: 0.5em 0.75em;
+  background: var(--primary-very-low);
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+  color: var(--primary-medium);
+
+  &__text {
+    flex: 1 1 auto;
+  }
+
+  &__toggle,
+  &__login {
+    padding: 0.25em 0.5em;
+  }
+}
+
+.collapse-reply-modal select {
+  width: 100%;
+}

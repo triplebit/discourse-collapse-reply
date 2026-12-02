@@ -1,0 +1,4 @@
+discourse_collapse_reply:
+  collapse_reply_enabled:
+    default: true
+    client: true
