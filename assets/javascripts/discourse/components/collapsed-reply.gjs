@@ -27,7 +27,9 @@ export default class CollapsedReply extends Component {
 
   <template>
     {{#if this.reason}}
-      <div class="collapsed-reply">
+      <div
+        class="collapsed-reply {{if this.expanded 'collapsed-reply--expanded'}}"
+      >
         {{icon "compress"}}
         <span class="collapsed-reply__text">
           {{i18n "collapse_reply.bar" reason=this.reasonLabel}}

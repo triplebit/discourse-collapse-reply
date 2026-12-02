@@ -52,10 +52,13 @@ describe "Collapse reply" do
     topic_page.within_post(reply) do
       expect(page).to have_css(bar, text: "This reply was collapsed as off-topic.")
       expect(page).to have_no_content("Secret reply content")
+      expect(page).to have_no_css(".post__menu-area")
       find("#{bar}__toggle").click
       expect(page).to have_content("Secret reply content")
+      expect(page).to have_css(".post__menu-area")
       find("#{bar}__toggle").click
       expect(page).to have_no_content("Secret reply content")
+      expect(page).to have_no_css(".post__menu-area")
     end
   end
 

@@ -19,6 +19,12 @@
   }
 }
 
+// Like, edit, reply etc. only show once the reply is expanded.
+.topic-post:has(.collapsed-reply:not(.collapsed-reply--expanded))
+  .post__menu-area {
+  display: none;
+}
+
 .collapse-reply-modal select {
   width: 100%;
 }
