@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
+import { schedule } from "@ember/runloop";
 import { service } from "@ember/service";
 import routeAction from "discourse/helpers/route-action";
 import DButton from "discourse/ui-kit/d-button";
@@ -21,8 +22,16 @@ export default class CollapsedReply extends Component {
   }
 
   @action
-  toggle() {
+  toggle(_param, event) {
+    const bar = event.target.closest(".collapsed-reply");
+    const top = bar.getBoundingClientRect().top;
     this.expanded = !this.expanded;
+
+    // Browser scroll anchoring can latch onto a post below and push the bar up
+    // when the reply appears; keep the bar where the user clicked it.
+    schedule("afterRender", () => {
+      window.scrollBy(0, bar.getBoundingClientRect().top - top);
+    });
   }
 
   <template>
@@ -39,6 +48,7 @@ export default class CollapsedReply extends Component {
             aria-expanded={{if this.expanded "true" "false"}}
             class="btn-flat collapsed-reply__toggle"
             @action={{this.toggle}}
+            @forwardEvent={{true}}
             @label={{if this.expanded "collapse_reply.hide" "collapse_reply.show"}}
           />
         {{else}}
