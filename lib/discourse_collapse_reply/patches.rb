@@ -16,11 +16,30 @@ module DiscourseCollapseReply
         ::UserAction.singleton_class => UserActionClassPatch,
         ::TopicLink.singleton_class => TopicLinkClassPatch,
         ::Oneboxer.singleton_class => OneboxerClassPatch,
+        ::ReviewableFlaggedPost => ReviewableFlaggedPostPatch,
       }.tap do |targets|
         # Bundled plugin, may be absent.
         if (solved = "DiscourseSolved::BuildSchemaMarkup".safe_constantize)
           targets[solved] = SolvedSchemaPatch
         end
+      end
+    end
+
+    # Offers "Collapse post" first among the review queue's ways to agree with a flag.
+    module ReviewableFlaggedPostPatch
+      def build_combined_actions(actions, guardian, args)
+        super
+        bundle = actions.bundles.find { |b| b.id == "#{id}-agree" }
+        return if bundle.nil? || !collapse_reply_offered?(guardian)
+
+        build_action(
+          actions,
+          :agree_and_collapse,
+          icon: "compress",
+          bundle:,
+          translation_prefix: "discourse_collapse_reply.reviewable.agree_and_collapse",
+        )
+        bundle.actions.unshift(bundle.actions.pop)
       end
     end
 

@@ -11,6 +11,8 @@ Staff (admins and moderators) can collapse a reply the way GitHub hides issue co
 
 The reply stays in the topic as a short bar ("This reply was collapsed as off-topic."). Logged-in users can expand it in place. Logged-out visitors and crawlers see only the bar. The server withholds the content from them on every route, including JSON, raw, revisions, RSS, crawler HTML, print, search, user activity, embeds and oneboxes. Staff can uncollapse a reply. Collapsing and uncollapsing are recorded in the staff action log.
 
+In the review queue, "Collapse post" is the first way to agree with a spam, inappropriate or off-topic flag on a reply. It collapses the reply with the matching reason (spam, abuse or off-topic), and unhides it if the flag had hidden it. Other flag types don't offer it; collapse those from the post's admin menu.
+
 The site setting `collapse_reply_enabled` (default on) turns the feature off. When it is off, collapsed replies show normally again.
 
 ## Installation

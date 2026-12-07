@@ -2,6 +2,11 @@ en:
   site_settings:
     collapse_reply_enabled: "Allow staff to collapse replies behind a reason bar. Anonymous visitors cannot read collapsed replies."
   discourse_collapse_reply:
+    reviewable:
+      agree_and_collapse:
+        title: "Collapse post"
+        description: "Agree with flag and collapse the post instead of hiding it."
+        complete: "Post collapsed."
     placeholder: "This reply was collapsed as %{reason}. Log in to view it."
     reasons:
       spam: "spam"

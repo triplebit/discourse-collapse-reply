@@ -35,6 +35,17 @@ module ::DiscourseCollapseReply
     post.instance_variable_set(:@collapse_reply_reason, reason)
   end
 
+  def self.collapse!(post, reason, user)
+    post.upsert_custom_fields(FIELD => reason)
+    StaffActionLogger.new(user).log_custom(
+      "collapse_reply",
+      post_id: post.id,
+      topic_id: post.topic_id,
+      reason: reason,
+    )
+    post.publish_change_to_clients!(:revised)
+  end
+
   def self.collapsed?(post)
     reason(post).present?
   end
@@ -90,6 +101,29 @@ after_initialize do
 
   add_to_class(:guardian, :can_collapse_post?) do |post|
     is_staff? && post.post_number > 1 && !post.trashed?
+  end
+
+  # A flag's type picks the collapse reason; other flag types don't offer the action.
+  # shortcut: no reason picker in the review queue, add one if moderators need the other reasons there.
+  add_to_class(:reviewable_flagged_post, :collapse_reply_reason) do
+    types = PostActionTypeView.new.types
+    flagged = reviewable_scores.select(&:pending?).map(&:reviewable_score_type)
+    reasons = { spam: "spam", inappropriate: "abuse", off_topic: "off_topic" }
+    reasons.find { |flag, _| flagged.include?(types[flag]) }&.last
+  end
+
+  add_to_class(:reviewable_flagged_post, :collapse_reply_offered?) do |guardian|
+    SiteSetting.collapse_reply_enabled && guardian.can_collapse_post?(post) &&
+      !post.user_deleted? && !DiscourseCollapseReply.collapsed?(post) &&
+      collapse_reply_reason.present?
+  end
+
+  # A hidden post would stay hidden behind its own notice, so collapsing replaces hiding.
+  add_to_class(:reviewable_flagged_post, :perform_agree_and_collapse) do |performed_by, args|
+    reason = collapse_reply_reason
+    post.unhide! if post.hidden?
+    DiscourseCollapseReply.collapse!(post, reason, performed_by)
+    agree(performed_by, args)
   end
 
   # A reply split into a new topic becomes its first post, which can't be collapsed or uncollapsed.

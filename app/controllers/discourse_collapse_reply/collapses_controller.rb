@@ -13,16 +13,19 @@ class DiscourseCollapseReply::CollapsesController < ::ApplicationController
       raise Discourse::InvalidParameters.new(:reason)
     end
 
-    @post.upsert_custom_fields(DiscourseCollapseReply::FIELD => reason)
-    log_staff_action("collapse_reply", reason)
-    @post.publish_change_to_clients!(:revised)
+    DiscourseCollapseReply.collapse!(@post, reason, current_user)
     render json: success_json
   end
 
   def destroy
     reason = DiscourseCollapseReply.reason(@post)
     PostCustomField.where(post_id: @post.id, name: DiscourseCollapseReply::FIELD).delete_all
-    log_staff_action("uncollapse_reply", reason)
+    StaffActionLogger.new(current_user).log_custom(
+      "uncollapse_reply",
+      post_id: @post.id,
+      topic_id: @post.topic_id,
+      reason: reason,
+    )
     @post.publish_change_to_clients!(:revised)
     render json: success_json
   end
@@ -34,14 +37,5 @@ class DiscourseCollapseReply::CollapsesController < ::ApplicationController
     raise Discourse::NotFound if !guardian.can_see?(@post)
     raise Discourse::InvalidParameters.new(:post_id) if @post.is_first_post?
     guardian.ensure_can_collapse_post!(@post)
-  end
-
-  def log_staff_action(type, reason)
-    StaffActionLogger.new(current_user).log_custom(
-      type,
-      post_id: @post.id,
-      topic_id: @post.topic_id,
-      reason: reason,
-    )
   end
 end
