@@ -77,6 +77,7 @@ export default apiInitializer((api) => {
           try {
             await ajax(`/collapse-reply/posts/${post.id}`, { type: "DELETE" });
             post.collapsed_reason = null;
+            post.collapse_reply_expanded = false;
           } catch (e) {
             popupAjaxError(e);
           }

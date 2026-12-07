@@ -26,22 +26,74 @@
   .topic-meta-data {
     display: none;
   }
+
+  // Bars sit close together: the empty avatar column takes no height.
+  .topic-avatar {
+    padding: 0;
+    margin: 0;
+
+    // Zero height rather than display: none, which would narrow the column.
+    .post-avatar {
+      height: 0;
+      overflow: hidden;
+    }
+  }
+
+  .topic-body {
+    padding-top: 0.5em;
+  }
 }
 
-// Keeps its column so the bar stays aligned with other post bodies; a small
-// avatar shows by the name instead.
-.topic-post:has(.collapsed-reply) .topic-avatar {
+// Keeps its column (and its part of the separator line) so the bar stays
+// aligned with other post bodies; a small avatar shows by the name instead.
+.topic-post:has(.collapsed-reply) .topic-avatar > * {
   visibility: hidden;
 }
 
-.collapsed-reply__avatar img {
-  display: block;
-  margin-right: 0.35em;
+// Separator lines only go between two collapsed replies; the lines above the
+// first one and below the last one stay.
+.topic-post:has(.collapsed-reply) + .topic-post:has(.collapsed-reply) {
+  .topic-avatar,
+  .topic-body:not(:has(.collapsed-reply--expanded)) {
+    border-top-color: transparent;
+  }
+}
+
+// An expanded reply's box replaces its separator, so no stub of it by the box.
+.topic-post:has(.collapsed-reply--expanded) .topic-avatar {
+  border-top-color: transparent;
+}
+
+// The first of a run keeps the full-width line above its box when expanded.
+.topic-post:has(.collapsed-reply--expanded):not(
+    .topic-post:has(.collapsed-reply) + .topic-post
+  )
+  article {
+  border-top: 1px solid var(--primary-low);
+}
+
+// Same gap below the last bar as above the first one.
+.topic-post:has(.collapsed-reply) + .topic-post:not(:has(.collapsed-reply)) {
+  margin-top: 0.5em;
+}
+
+// Only beside a bar: embedded copies of the reply keep their own avatar.
+.collapsed-reply__avatar {
+  display: none;
+
+  .collapsed-reply ~ .topic-meta-data & {
+    display: inline;
+  }
+
+  img {
+    display: block;
+    margin-right: 0.35em;
+  }
 }
 
 // Expanded: the bar becomes the header of a box around the whole reply.
 .topic-post:has(.collapsed-reply--expanded) .topic-body {
-  margin-top: 0.75em;
+  margin-top: 0.5em;
   padding-top: 0;
   border: 1px solid var(--primary-low);
   border-radius: var(--d-border-radius);

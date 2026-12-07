@@ -54,14 +54,14 @@ describe "Collapse reply" do
       expect(page).to have_no_content("Secret reply content")
       expect(page).to have_no_css(".post__menu-area")
       expect(page).to have_no_css(".topic-meta-data")
-      expect(page).to have_no_css(".topic-avatar")
+      expect(page).to have_no_css(".topic-avatar .avatar")
       find("#{bar}__toggle").click
       expect(page).to have_content("Secret reply content")
       expect(page).to have_css(".post-action-menu__flag")
       expect(page).to have_no_css(".post-action-menu__reply")
       expect(page).to have_no_css(".post-action-menu__like")
       expect(page).to have_css(".topic-meta-data .collapsed-reply__avatar img")
-      expect(page).to have_no_css(".topic-avatar")
+      expect(page).to have_no_css(".topic-avatar .avatar")
       find("#{bar}__toggle").click
       expect(page).to have_no_content("Secret reply content")
     end
