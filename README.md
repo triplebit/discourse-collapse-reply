@@ -7,11 +7,13 @@ Staff (admins and moderators) can collapse a reply the way GitHub hides issue co
 > 
 > This plugin was developed for the [Privacy Guides forum](https://discuss.privacyguides.net/), a 501(c)(3) nonprofit we have determined is aligned with our mission, as well as the [Triplebit forum](https://forum.triplebit.org/).
 > 
-> ❤️ [If you would like to support our mission, please consider making a donation today!](https://www.triplebit.org/donate/)
+> ❤️ [If you would like to support our work, please consider making a donation today!](https://www.triplebit.org/donate/)
 
 The reply stays in the topic as a short bar ("This reply was collapsed as off-topic."). Logged-in users can expand it in place. Logged-out visitors and crawlers see only the bar. The server withholds the content from them on every route, including JSON, raw, revisions, RSS, crawler HTML, print, search, user activity, embeds and oneboxes. Staff can uncollapse a reply. Collapsing and uncollapsing are recorded in the staff action log.
 
-In the review queue, "Collapse post" is the first way to agree with a spam, inappropriate or off-topic flag on a reply. It collapses the reply with the matching reason (spam, abuse or off-topic), and unhides it if the flag had hidden it. Other flag types don't offer it; collapse those from the post's admin menu.
+In the review queue, "Collapse post" is the first way to agree with a spam, inappropriate or off-topic flag on a reply. It collapses the reply with the matching reason (spam, abuse or off-topic), and unhides it if the flag had hidden it. Other flag types don't offer it; collapse those from the post's admin menu. Staff also get "Collapse Post" in the flag dialog's "Take Action" menu for the same three flag types; there it collapses the reply without adding a flag of its own.
+
+However staff collapse a reply, any pending flags on it are agreed with, so it doesn't stay in the review queue.
 
 The site setting `collapse_reply_enabled` (default on) turns the feature off. When it is off, collapsed replies show normally again.
 

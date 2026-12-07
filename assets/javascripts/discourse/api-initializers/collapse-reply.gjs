@@ -1,7 +1,9 @@
+import { action } from "@ember/object";
 import { ajax } from "discourse/lib/ajax";
 import { popupAjaxError } from "discourse/lib/ajax-error";
 import { apiInitializer } from "discourse/lib/api";
 import boundAvatarTemplate from "discourse/ui-kit/helpers/d-bound-avatar-template";
+import { i18n } from "discourse-i18n";
 import CollapsedReply from "../components/collapsed-reply.gjs";
 import CollapseReplyModal from "../components/modal/collapse-reply-modal.gjs";
 
@@ -61,6 +63,59 @@ export default apiInitializer((api) => {
       });
       allowed.forEach((key) => collapsedButtons.show(key));
     }
+  );
+
+  // Core hardcodes the flag modal's "Take Action" menu and has no hook for it,
+  // so this patches the modal: "Collapse Post" goes first when the chosen flag
+  // type maps to a collapse reason. It collapses without creating a flag.
+  const flagReasons = {
+    spam: "spam",
+    inappropriate: "abuse",
+    off_topic: "off_topic",
+  };
+  api.modifyClass(
+    "component:modal/flag",
+    (Superclass) =>
+      class extends Superclass {
+        get flagActions() {
+          const bundle = super.flagActions;
+          const post = this.args.model.flagModel;
+          if (
+            post.can_collapse &&
+            !post.collapsed_reason &&
+            flagReasons[this.selected?.name_key]
+          ) {
+            bundle.actions.unshift({
+              action_name: "agree_and_collapse",
+              icon: "compress",
+              label: i18n("collapse_reply.take_action.title"),
+              description: i18n("collapse_reply.take_action.details"),
+              client_action: "collapse_reply",
+            });
+          }
+          return bundle;
+        }
+
+        @action
+        async takeAction(actionable) {
+          if (actionable.client_action !== "collapse_reply") {
+            return super.takeAction(actionable);
+          }
+
+          const post = this.args.model.flagModel;
+          const reason = flagReasons[this.selected.name_key];
+          try {
+            await ajax(`/collapse-reply/posts/${post.id}`, {
+              type: "PUT",
+              data: { reason },
+            });
+            post.collapsed_reason = reason;
+            this.args.closeModal();
+          } catch (e) {
+            popupAjaxError(e);
+          }
+        }
+      }
   );
 
   api.addPostAdminMenuButton((post) => {

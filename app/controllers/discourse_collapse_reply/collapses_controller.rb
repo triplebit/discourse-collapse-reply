@@ -14,6 +14,8 @@ class DiscourseCollapseReply::CollapsesController < ::ApplicationController
     end
 
     DiscourseCollapseReply.collapse!(@post, reason, current_user)
+    # A moderator has dealt with the post, so its pending flags don't stay in the review queue.
+    @post.reviewable_flag&.perform(current_user, :agree_and_keep)
     render json: success_json
   end
 

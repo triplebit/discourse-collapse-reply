@@ -25,6 +25,19 @@ RSpec.describe DiscourseCollapseReply::CollapsesController do
       expect(collapsed_reason).to be_nil
     end
 
+    it "agrees with the reply's pending flags" do
+      flagger = Fabricate(:user, refresh_auto_groups: true)
+      reviewable = PostActionCreator.off_topic(flagger, reply).reviewable
+
+      sign_in(moderator)
+      put "/collapse-reply/posts/#{reply.id}.json", params: { reason: "duplicate" }
+
+      expect(response.status).to eq(200)
+      expect(collapsed_reason).to eq("duplicate")
+      expect(reviewable.reload).to be_approved
+      expect(PostAction.find_by(post: reply, user: flagger).agreed_at).to be_present
+    end
+
     it "lets a moderator collapse a reply, logs it and notifies open topic pages" do
       sign_in(moderator)
 

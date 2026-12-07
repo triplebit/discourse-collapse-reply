@@ -15,6 +15,9 @@ en:
       bar: "This reply was collapsed as %{reason}."
       show: "Show"
       hide: "Hide"
+      take_action:
+        title: "Collapse Post"
+        details: "Collapse the post with this reason, and agree with any pending flags"
       log_in_to_view: "Log in to view it."
       reasons:
         spam: "spam"

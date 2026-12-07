@@ -44,6 +44,23 @@ describe "Collapse reply" do
     end
   end
 
+  it "lets a moderator collapse from the flag modal's take action menu" do
+    sign_in(moderator)
+    topic_page.visit_topic(topic)
+    topic_page.expand_post_actions(reply)
+    topic_page.within_post(reply) { find(".post-action-menu__flag").click }
+    find("#radio_off_topic").click
+    find(".flag-modal .reviewable-action-dropdown").click
+    find(".select-kit-row", text: "Collapse Post").click
+
+    expect(page).to have_no_css(".flag-modal")
+    topic_page.within_post(reply) do
+      expect(page).to have_css(bar, text: "This reply was collapsed as off-topic.")
+    end
+    expect(reply.reload.custom_fields["collapsed_reason"]).to eq("off_topic")
+    expect(PostAction.where(post: reply)).to be_empty
+  end
+
   it "lets a regular user read and flag, but not reply to, a collapsed reply" do
     collapse_reply!
     sign_in(user)
