@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 # name: discourse-collapse-reply
-# about: Lets staff collapse a reply behind a reason bar. Logged-in users can expand it; anonymous visitors cannot read it.
+# about: Lets staff collapse a reply behind a reason bar, where only logged-in users can expand it.
 # version: 0.1
+# authors: Triplebit, Alice Marquez, Jonah Aragon
+# url: https://github.com/triplebit/discourse-collapse-reply
 
 enabled_site_setting :collapse_reply_enabled
 

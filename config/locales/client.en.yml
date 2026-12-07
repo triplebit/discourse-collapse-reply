@@ -1,6 +1,9 @@
 en:
   js:
     admin:
+      site_settings:
+        categories:
+          discourse_collapse_reply: "Collapse Reply"
       logs:
         staff_actions:
           actions:

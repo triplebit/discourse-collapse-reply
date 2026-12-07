@@ -1,6 +1,15 @@
 # discourse-collapse-reply
 
-Staff (admins and moderators) can collapse a reply the way GitHub hides issue comments, with one reason: spam, abuse, off-topic, outdated, duplicate or resolved. The reply stays in the topic as a short bar ("This reply was collapsed as off-topic."). Logged-in users can expand it in place. Logged-out visitors and crawlers see only the bar. The server withholds the content from them on every route, including JSON, raw, revisions, RSS, crawler HTML, print, search, user activity, embeds and oneboxes. Staff can uncollapse a reply. Collapsing and uncollapsing are recorded in the staff action log.
+Staff (admins and moderators) can collapse a reply the way GitHub hides issue comments, with one reason: spam, abuse, off-topic, outdated, duplicate or resolved.
+
+> [!NOTE]
+> Triplebit Corporation is a 501(c)(3) nonprofit organization, which occasionally develops software used to further our [mission](https://www.triplebit.org/) to defend digital and civil liberties, educate the public on data and financial privacy, and promote free, uncensored internet access.
+> 
+> This plugin was developed for the [Privacy Guides forum](https://discuss.privacyguides.net/), a 501(c)(3) nonprofit we have determined is aligned with our mission, as well as the [Triplebit forum](https://forum.triplebit.org/).
+> 
+> ❤️ [If you would like to support our mission, please consider making a donation today!](https://www.triplebit.org/donate/)
+
+The reply stays in the topic as a short bar ("This reply was collapsed as off-topic."). Logged-in users can expand it in place. Logged-out visitors and crawlers see only the bar. The server withholds the content from them on every route, including JSON, raw, revisions, RSS, crawler HTML, print, search, user activity, embeds and oneboxes. Staff can uncollapse a reply. Collapsing and uncollapsing are recorded in the staff action log.
 
 The site setting `collapse_reply_enabled` (default on) turns the feature off. When it is off, collapsed replies show normally again.
 
@@ -14,7 +23,7 @@ hooks:
     - exec:
         cd: $home/plugins
         cmd:
-          - git clone <URL of your copy of this repository>
+          - git clone https://github.com/triplebit/discourse-collapse-reply.git
 ```
 
 ```sh
