@@ -1,5 +1,4 @@
 import Component from "@glimmer/component";
-import { tracked } from "@glimmer/tracking";
 import { action } from "@ember/object";
 import { schedule } from "@ember/runloop";
 import { service } from "@ember/service";
@@ -8,24 +7,23 @@ import DButton from "discourse/ui-kit/d-button";
 import icon from "discourse/ui-kit/helpers/d-icon";
 import { i18n } from "discourse-i18n";
 
+// The bar, rendered above the post's author line so everything it reveals appears below it.
 export default class CollapsedReply extends Component {
   @service currentUser;
 
-  @tracked expanded = false;
-
-  get reason() {
-    return this.args.outletArgs.post.collapsed_reason;
+  get post() {
+    return this.args.outletArgs.post;
   }
 
   get reasonLabel() {
-    return i18n(`collapse_reply.reasons.${this.reason}`);
+    return i18n(`collapse_reply.reasons.${this.post.collapsed_reason}`);
   }
 
   @action
   toggle(_param, event) {
     const bar = event.target.closest(".collapsed-reply");
     const top = bar.getBoundingClientRect().top;
-    this.expanded = !this.expanded;
+    this.post.collapse_reply_expanded = !this.post.collapse_reply_expanded;
 
     // Browser scroll anchoring can latch onto a post below and push the bar up
     // when the reply appears; keep the bar where the user clicked it.
@@ -35,9 +33,10 @@ export default class CollapsedReply extends Component {
   }
 
   <template>
-    {{#if this.reason}}
+    {{#if this.post.collapsed_reason}}
       <div
-        class="collapsed-reply {{if this.expanded 'collapsed-reply--expanded'}}"
+        class="collapsed-reply
+          {{if this.post.collapse_reply_expanded 'collapsed-reply--expanded'}}"
       >
         {{icon "compress"}}
         <span class="collapsed-reply__text">
@@ -45,11 +44,15 @@ export default class CollapsedReply extends Component {
         </span>
         {{#if this.currentUser}}
           <DButton
-            aria-expanded={{if this.expanded "true" "false"}}
+            aria-expanded={{if this.post.collapse_reply_expanded "true" "false"}}
             class="btn-flat collapsed-reply__toggle"
             @action={{this.toggle}}
             @forwardEvent={{true}}
-            @label={{if this.expanded "collapse_reply.hide" "collapse_reply.show"}}
+            @label={{if
+              this.post.collapse_reply_expanded
+              "collapse_reply.hide"
+              "collapse_reply.show"
+            }}
           />
         {{else}}
           <DButton
@@ -59,14 +62,6 @@ export default class CollapsedReply extends Component {
           />
         {{/if}}
       </div>
-      {{! Content is only rendered on demand; anonymous users never get it. }}
-      {{#if this.currentUser}}
-        {{#if this.expanded}}
-          {{yield}}
-        {{/if}}
-      {{/if}}
-    {{else}}
-      {{yield}}
     {{/if}}
   </template>
 }

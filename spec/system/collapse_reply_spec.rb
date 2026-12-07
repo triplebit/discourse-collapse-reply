@@ -2,7 +2,7 @@
 
 describe "Collapse reply" do
   fab!(:moderator)
-  fab!(:user)
+  fab!(:user, :trust_level_1)
   fab!(:topic)
   fab!(:op) { Fabricate(:post, topic:) }
   fab!(:reply) do
@@ -44,7 +44,7 @@ describe "Collapse reply" do
     end
   end
 
-  it "lets a regular user expand a collapsed reply" do
+  it "lets a regular user read and flag, but not reply to, a collapsed reply" do
     collapse_reply!
     sign_in(user)
     topic_page.visit_topic(topic)
@@ -53,11 +53,34 @@ describe "Collapse reply" do
       expect(page).to have_css(bar, text: "This reply was collapsed as off-topic.")
       expect(page).to have_no_content("Secret reply content")
       expect(page).to have_no_css(".post__menu-area")
+      expect(page).to have_no_css(".topic-meta-data")
+      expect(page).to have_no_css(".topic-avatar")
       find("#{bar}__toggle").click
       expect(page).to have_content("Secret reply content")
-      expect(page).to have_css(".post__menu-area")
+      expect(page).to have_css(".post-action-menu__flag")
+      expect(page).to have_no_css(".post-action-menu__reply")
+      expect(page).to have_no_css(".post-action-menu__like")
+      expect(page).to have_css(".topic-meta-data .collapsed-reply__avatar img")
+      expect(page).to have_no_css(".topic-avatar")
       find("#{bar}__toggle").click
       expect(page).to have_no_content("Secret reply content")
+    end
+  end
+
+  it "gives the poster only flag, edit and delete once expanded" do
+    collapse_reply!
+    sign_in(reply.user)
+    topic_page.visit_topic(topic)
+
+    topic_page.within_post(reply) do
+      expect(page).to have_no_css(".post__menu-area")
+      find("#{bar}__toggle").click
+      expect(page).to have_css(".post-action-menu__flag")
+      expect(page).to have_css(".post-action-menu__edit")
+      expect(page).to have_css(".post-action-menu__delete")
+      expect(page).to have_no_css(".post-action-menu__reply")
+      expect(page).to have_no_css(".post-action-menu__show-more")
+      find("#{bar}__toggle").click
       expect(page).to have_no_css(".post__menu-area")
     end
   end

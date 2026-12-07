@@ -19,10 +19,38 @@
   }
 }
 
-// Like, edit, reply etc. only show once the reply is expanded.
-.topic-post:has(.collapsed-reply:not(.collapsed-reply--expanded))
-  .post__menu-area {
-  display: none;
+// Author, date and post buttons only show once the reply is expanded.
+.topic-post:has(.collapsed-reply:not(.collapsed-reply--expanded)) {
+  .post__menu-area,
+  .post__actions,
+  .topic-meta-data {
+    display: none;
+  }
+}
+
+// Keeps its column so the bar stays aligned with other post bodies; a small
+// avatar shows by the name instead.
+.topic-post:has(.collapsed-reply) .topic-avatar {
+  visibility: hidden;
+}
+
+.collapsed-reply__avatar img {
+  display: block;
+  margin-right: 0.35em;
+}
+
+// Expanded: the bar becomes the header of a box around the whole reply.
+.topic-post:has(.collapsed-reply--expanded) .topic-body {
+  margin-top: 0.75em;
+  padding-top: 0;
+  border: 1px solid var(--primary-low);
+  border-radius: var(--d-border-radius);
+}
+
+.collapsed-reply--expanded {
+  margin-bottom: 0.75em;
+  border-width: 0 0 1px;
+  border-radius: var(--d-border-radius) var(--d-border-radius) 0 0;
 }
 
 .collapse-reply-modal select {
